@@ -286,7 +286,7 @@ fn merge_partial_events_with_custom_expiration(
             // merged into a partial line on the other. See `BucketKey`.
             let stream = event
                 .get(&stream_path)
-                .and_then(|x| x.as_str())
+                .and_then(Value::to_str_lossy)
                 .map(|x| x.to_string())
                 .unwrap_or_default();
 
